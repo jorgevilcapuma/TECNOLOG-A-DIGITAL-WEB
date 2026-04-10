@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTravel - Turismo Sostenible</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/output.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-leaf text-4xl text-emerald-600"></i>
+        <h1 class="text-3xl font-bold text-emerald-700">EcoTravel</h1>
+      </div>
+
+      <!-- Menú Desktop -->
+      <div class="hidden md:flex items-center gap-8 text-gray-700 font-medium">
+        <a href="#" class="nav-link">Inicio</a>
+        <a href="#" class="nav-link">Destinos</a>
+        <a href="#" class="nav-link">Experiencias</a>
+        <a href="#" class="nav-link">Nosotros</a>
+      </div>
+
+      <!-- Menú Desplegable (Mobile) -->
+      <div class="relative group">
+        <button id="menuBtn"
+          class="md:hidden flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-2xl transition">
+          <i class="fa-solid fa-bars text-xl"></i>
+          <span class="font-medium">Menú</span>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div id="dropdownMenu" 
+          class="absolute right-0 mt-3 w-56 bg-white rounded-3xl shadow-2xl py-4 hidden group-hover:block md:hidden z-50">
+          <a href="#" class="block px-6 py-3 hover:bg-emerald-50 text-gray-700">Inicio</a>
+          <a href="#" class="block px-6 py-3 hover:bg-emerald-50 text-gray-700">Destinos</a>
+          <a href="#" class="block px-6 py-3 hover:bg-emerald-50 text-gray-700">Experiencias</a>
+          <a href="#" class="block px-6 py-3 hover:bg-emerald-50 text-gray-700">Nosotros</a>
+          <hr class="my-3 mx-4">
+          <a href="#" class="block px-6 py-3 text-emerald-600 font-semibold">Reservar Ahora</a>
+        </div>
+      </div>
+
+      <!-- Botón Reservar (Desktop) -->
+      <button class="hidden md:block bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-2xl font-semibold transition">
+        Reservar Viaje
+      </button>
+    </div>
+  </nav>
+
+  <!-- Carrusel -->
+  <section class="relative h-screen overflow-hidden">
+    <div id="carousel" class="relative h-full">
+
+      <!-- Slide 1 -->
+      <div class="carousel-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" 
+           style="background-image: url('https://picsum.photos/id/1015/2000/1200');">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+          <div class="max-w-3xl">
+            <h2 class="text-5xl md:text-7xl font-bold text-white mb-6">Viaja con conciencia</h2>
+            <p class="text-xl md:text-2xl text-white/90 mb-10">Experiencias únicas que protegen el planeta</p>
+            <button class="bg-white text-emerald-700 px-10 py-4 rounded-3xl text-lg font-semibold hover:scale-105 transition">
+              Explorar Destinos
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-1000" 
+           style="background-image: url('https://picsum.photos/id/1016/2000/1200');">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+          <div class="max-w-3xl">
+            <h2 class="text-5xl md:text-7xl font-bold text-white mb-6">Aventura Sostenible</h2>
+            <p class="text-xl md:text-2xl text-white/90 mb-10">Conoce la naturaleza sin dañarla</p>
+            <button class="bg-white text-emerald-700 px-10 py-4 rounded-3xl text-lg font-semibold hover:scale-105 transition">
+              Ver Experiencias
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <button onclick="prevSlide()" 
+        class="absolute left-6 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-5 rounded-full text-3xl z-20 transition">
+        ‹
+      </button>
+      <button onclick="nextSlide()" 
+        class="absolute right-6 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-5 rounded-full text-3xl z-20 transition">
+        ›
+      </button>
+
+      <!-- Indicadores -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-4 z-20">
+        <button onclick="goToSlide(0)" class="indicator w-4 h-4 rounded-full bg-white active"></button>
+        <button onclick="goToSlide(1)" class="indicator w-4 h-4 rounded-full bg-white"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Cards -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold text-gray-800 mb-3">Destinos Recomendados</h2>
+      <p class="text-gray-600 text-lg">Viajes responsables con bajo impacto ambiental</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-xl">
+        <img src="https://picsum.photos/id/1015/600/400" alt="Patagonia" class="w-full h-64 object-cover">
+        <div class="p-7">
+          <div class="flex justify-between mb-4">
+            <h3 class="text-2xl font-semibold text-gray-800">Patagonia - Chile</h3>
+            <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-4 py-2 rounded-2xl">ECO</span>
+          </div>
+          <p class="text-gray-600 mb-6">Glaciares, bosques y montañas con guías locales certificados.</p>
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="text-3xl font-bold text-emerald-600">$1,299</span>
+              <span class="text-gray-500"> / persona</span>
+            </div>
+            <button class="bg-emerald-600 text-white px-7 py-3 rounded-2xl hover:bg-emerald-700 transition font-medium">
+              Reservar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-xl">
+        <img src="https://picsum.photos/id/133/600/400" alt="Costa Rica" class="w-full h-64 object-cover">
+        <div class="p-7">
+          <div class="flex justify-between mb-4">
+            <h3 class="text-2xl font-semibold text-gray-800">Bosque Nuboso - Costa Rica</h3>
+            <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-4 py-2 rounded-2xl">ECO</span>
+          </div>
+          <p class="text-gray-600 mb-6">Observación de quetzales y vida silvestre en ecosistemas únicos.</p>
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="text-3xl font-bold text-emerald-600">$899</span>
+              <span class="text-gray-500"> / persona</span>
+            </div>
+            <button class="bg-emerald-600 text-white px-7 py-3 rounded-2xl hover:bg-emerald-700 transition font-medium">
+              Reservar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-xl">
+        <img src="https://picsum.photos/id/201/600/400" alt="Sahara" class="w-full h-64 object-cover">
+        <div class="p-7">
+          <div class="flex justify-between mb-4">
+            <h3 class="text-2xl font-semibold text-gray-800">Desierto del Sahara</h3>
+            <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-4 py-2 rounded-2xl">ECO</span>
+          </div>
+          <p class="text-gray-600 mb-6">Noches en campamentos ecológicos con comunidades bereberes.</p>
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="text-3xl font-bold text-emerald-600">$1,099</span>
+              <span class="text-gray-500"> / persona</span>
+            </div>
+            <button class="bg-emerald-600 text-white px-7 py-3 rounded-2xl hover:bg-emerald-700 transition font-medium">
+              Reservar
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-emerald-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-4 gap-10">
+      
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <i class="fa-solid fa-leaf text-4xl text-emerald-400"></i>
+          <h3 class="text-3xl font-bold">EcoTravel</h3>
+        </div>
+        <p class="text-emerald-300">Turismo responsable que protege la naturaleza y apoya comunidades locales.</p>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-5 text-lg">Enlaces</h4>
+        <ul class="space-y-3 text-emerald-300">
+          <li><a href="#" class="hover:text-white transition">Destinos</a></li>
+          <li><a href="#" class="hover:text-white transition">Experiencias</a></li>
+          <li><a href="#" class="hover:text-white transition">Blog Ecológico</a></li>
+          <li><a href="#" class="hover:text-white transition">Preguntas Frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-5 text-lg">Compañía</h4>
+        <ul class="space-y-3 text-emerald-300">
+          <li><a href="#" class="hover:text-white transition">Sobre Nosotros</a></li>
+          <li><a href="#" class="hover:text-white transition">Sostenibilidad</a></li>
+          <li><a href="#" class="hover:text-white transition">Certificaciones</a></li>
+          <li><a href="#" class="hover:text-white transition">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-5 text-lg">Síguenos</h4>
+        <div class="flex gap-6 text-3xl">
+          <a href="#" class="hover:text-emerald-400 transition"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-emerald-400 transition"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="hover:text-emerald-400 transition"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+        <p class="mt-10 text-emerald-400 text-sm">© 2026 EcoTravel • Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS EXTERNO (CORREGIDO) -->
+<script src="{{ url_for('static', filename='js/carrusel.js') }}"></script>
+
+</body>
+</html>
